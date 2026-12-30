@@ -1,6 +1,8 @@
 # Nero Stream — Modern Embed Aggregator Movie & TV Streaming Architecture (Option 2)
 
-A fast, responsive web application for commercial movies and episodic TV series built on the **Option 2 Embed Aggregator Architecture**.
+**Live App:** [https://nero-stream.vercel.app](https://nero-stream.vercel.app)
+
+A fast, cross-platform movie and TV series streaming application (Web, **Electron desktop**, and **Capacitor Android**) built on the **Option 2 Embed Aggregator Architecture**.
 
 Nero Stream requires **zero local video storage** and incurs **zero streaming bandwidth or video transcoding costs**. Metadata and imagery are delivered by the **TMDB API**, while media streaming is delegated to a fault-tolerant multi-server array of third-party embed providers with ad-mitigation iframe sandboxing.
 
@@ -51,8 +53,8 @@ Third-party embed hosts face domain blocks or server downtime. Nero Stream maint
 
 | Server | Provider | URL Pattern (Movie) | URL Pattern (TV) |
 |---|---|---|---|
-| **Server 1** | VidSrc.to (Primary) | `/embed/movie/{id}` | `/embed/tv/{id}/{s}/{e}` |
-| **Server 2** | VidLink.pro (HD) | `/movie/{id}` | `/tv/{id}/{s}/{e}` |
+| **Server 1** | VidLink.pro (Default Primary) | `/movie/{id}` | `/tv/{id}/{s}/{e}` |
+| **Server 2** | VidSrc.to | `/embed/movie/{id}` | `/embed/tv/{id}/{s}/{e}` |
 | **Server 3** | Embed.su (Subtitles) | `/embed/movie/{id}` | `/embed/tv/{id}/{s}/{e}` |
 | **Server 4** | VidSrc XYZ (Cluster) | `/embed/movie?tmdb={id}` | `/embed/tv?tmdb={id}&season={s}&episode={e}` |
 | **Server 5** | AutoEmbed | `/embed/movie/{id}` | `/embed/tv/{id}/{s}/{e}` |
@@ -115,6 +117,18 @@ Nero Stream allows configuring the TMDB API key in two ways:
 1. Sign up for free at [themoviedb.org](https://www.themoviedb.org/signup).
 2. Go to **Settings > API > Request an API Key (Developer)**.
 3. Copy your 32-character **API Key (v3 auth)**.
+
+---
+
+## Desktop (Electron) & Android (Capacitor)
+
+- **Electron Desktop (`electron/`):** Packages Windows NSIS installer and portable builds with native popup/redirect blocking and `@ghostery/adblocker-electron`.
+  ```bash
+  npm run electron:dev     # Run Vite + Electron desktop app in dev mode
+  npm run electron:build   # Build Windows installer & portable release
+  ```
+- **Capacitor Android (`android/`, `capacitor.config.json`):** Wraps the Vite web bundle for Android deployment via Capacitor 8.
+- **TMDB Default Fallback:** Includes a built-in default TMDB API key fallback for immediate cross-device browsing; you can override it anytime via **Settings** or `VITE_TMDB_API_KEY`.
 
 ---
 
